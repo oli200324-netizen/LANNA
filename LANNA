@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Para Lanna ❤️</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial, sans-serif;
+}
+
+body{
+background:linear-gradient(135deg,#ff4e8a,#ff8fb8);
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+overflow:hidden;
+color:white;
+text-align:center;
+}
+
+.card{
+width:90%;
+max-width:420px;
+background:rgba(255,255,255,.15);
+backdrop-filter:blur(10px);
+padding:30px;
+border-radius:25px;
+box-shadow:0 0 20px rgba(0,0,0,.2);
+animation:fade .8s;
+}
+
+h1{
+margin-bottom:20px;
+}
+
+p{
+font-size:18px;
+line-height:1.6;
+margin-bottom:20px;
+}
+
+button{
+background:white;
+color:#ff2f75;
+border:none;
+padding:15px 30px;
+font-size:18px;
+border-radius:30px;
+cursor:pointer;
+font-weight:bold;
+transition:.3s;
+}
+
+button:hover{
+transform:scale(1.05);
+}
+
+.heart{
+position:absolute;
+color:white;
+animation:fall linear infinite;
+}
+
+@keyframes fall{
+0%{
+transform:translateY(-100px);
+opacity:1;
+}
+100%{
+transform:translateY(110vh);
+opacity:0;
+}
+}
+
+@keyframes fade{
+from{
+opacity:0;
+transform:scale(.9);
+}
+to{
+opacity:1;
+transform:scale(1);
+}
+}
+</style>
+
+</head>
+<body>
+
+<div class="card" id="contenido"></div>
+
+<script>
+
+let paso=0;
+
+const contenido=document.getElementById("contenido");
+
+function mostrar(){
+
+if(paso==0){
+
+contenido.innerHTML=`
+<h1>💖 Hola, Lanna...</h1>
+
+<p>Hay algo que llevo guardando en mi corazón desde hace mucho tiempo.</p>
+
+<p>Presiona el corazón para descubrirlo. ❤️</p>
+
+<button onclick="siguiente()">❤️ Abrir</button>
+
+`;
+
+}
+
+if(paso==1){
+
+contenido.innerHTML=`
+<h1>Desde que llegaste a mi vida...</h1>
+
+<p>Nunca imaginé que alguien pudiera hacerme tan feliz.</p>
+
+<p>Cada conversación, cada sonrisa y cada momento contigo hicieron que mi corazón te eligiera.</p>
+
+<p><b>Te amo, mi corazón. ❤️</b></p>
+
+<p>Con cariño,<br><b>Oliver</b></p>
+
+<button onclick="siguiente()">Continuar</button>
+
+`;
+
+}
+
+if(paso==2){
+
+contenido.innerHTML=`
+
+<h1>❤️ Lanna...</h1>
+
+<h2>¿Puedo ser tu novio?</h2>
+
+<br>
+
+<p>No prometo ser perfecto, pero sí prometo amarte, respetarte, apoyarte y elegirte todos los días.</p>
+
+<p>¿Aceptas escribir esta historia conmigo?</p>
+
+<button onclick="final()">💗 Sí, acepto</button>
+
+`;
+
+}
+
+}
+
+function siguiente(){
+
+paso++;
+
+mostrar();
+
+}
+
+function final(){
+
+contenido.innerHTML=`
+
+<h1>❤️ ¡Gracias por decir que sí!</h1>
+
+<p><b>Te amo, mi corazón.</b></p>
+
+<p>Hoy comienza una de las historias más bonitas de mi vida.</p>
+
+<p>Con todo mi amor...</p>
+
+<h2>Oliver ❤️</h2>
+
+`;
+
+for(let i=0;i<120;i++){
+
+let h=document.createElement("div");
+
+h.className="heart";
+
+h.innerHTML="❤️";
+
+h.style.left=Math.random()*100+"vw";
+
+h.style.animationDuration=(3+Math.random()*5)+"s";
+
+h.style.fontSize=(18+Math.random()*20)+"px";
+
+document.body.appendChild(h);
+
+}
+
+}
+
+mostrar();
+
+</script>
+
+</body>
+</html>
